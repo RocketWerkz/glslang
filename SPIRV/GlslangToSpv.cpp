@@ -3642,7 +3642,7 @@ bool TGlslangToSpvTraverser::visitAggregate(glslang::TVisit visit, glslang::TInt
             } else {
                 if (node->getOp() == glslang::EOpScope) {
                     auto loc = node->getLoc();
-                    builder.enterLexicalBlock(loc.line, loc.column);
+                    builder.enterLexicalBlock(loc.getFilenameStr(), loc.line, loc.column);
                 }
             }
         } else {
@@ -6563,6 +6563,7 @@ spv::Id TGlslangToSpvTraverser::convertGlslangStructToSpvType(const glslang::TTy
             if(options.emitNonSemanticShaderDebugInfo) {
                 spv::StructMemberDebugInfo debugInfo{};
                 debugInfo.name = glslangMember.type->getFieldName();
+                debugInfo.file = glslangMember.loc.getFilenameStr();
                 debugInfo.line = glslangMember.loc.line;
                 debugInfo.column = glslangMember.loc.column;
 
